@@ -1,4 +1,4 @@
-Python Sales Data Pipeline
+\# Python Sales Data Pipeline
 
 
 
@@ -6,19 +6,19 @@ A modular Python ETL project for processing sales data, validating records, stor
 
 
 
-Project Overview
+\## Project Overview
 
 
 
-This project implements a simple sales data pipeline using Python.
+This project implements a sales data pipeline using Python.
 
 
 
-It reads sales records from CSV files, cleans and validates the data, organizes records into structured groups, stores the processed information in a MariaDB database, and generates sales reports.
+It reads sales records from CSV files, cleans and validates the data, organizes records into structured groups, stores processed information in a MariaDB database, and generates sales reports.
 
 
 
-Features
+\## Features
 
 
 
@@ -42,7 +42,7 @@ Features
 
 
 
-Project Architecture
+\## Project Architecture
 
 
 
@@ -66,11 +66,11 @@ Note: Reports are generated directly from processed data in memory, not by query
 
 
 
-Project Structure
+\## Project Structure
 
 
 
-sales-data-pipeline/
+sales\_data\_pipeline/
 
 │
 
@@ -110,9 +110,7 @@ sales-data-pipeline/
 
 └── README.md
 
-
-
-Technologies Used
+\## Technologies Used
 
 
 
@@ -128,25 +126,25 @@ Technologies Used
 
 
 
-Database Schema
+\## Database Schema
 
 
 
-The project uses a MariaDB database named "store\_db" with four tables:
+The project uses a MariaDB database named store\_db with four tables:
 
 
 
-\- "customers"
+\- customers
 
-\- "products"
+\- products
 
-\- "orders"
+\- orders
 
-\- "order\_items"
+\- order\_items
 
 
 
-Relationships:
+\### Table Relationships
 
 
 
@@ -158,11 +156,11 @@ Relationships:
 
 
 
-Database Setup
+\### Database Setup
 
 
 
-Create the database:
+First, create the database:
 
 
 
@@ -170,9 +168,7 @@ CREATE DATABASE store\_db;
 
 USE store\_db;
 
-
-
-Create the tables:
+Then create the tables:
 
 
 
@@ -210,7 +206,11 @@ CREATE TABLE orders (
 
 &nbsp;   PRIMARY KEY (order\_id),
 
-&nbsp;   FOREIGN KEY (customer\_id)
+&nbsp;   KEY customer\_id (customer\_id),
+
+&nbsp;   CONSTRAINT orders\_ibfk\_1
+
+&nbsp;       FOREIGN KEY (customer\_id)
 
 &nbsp;       REFERENCES customers(customer\_id)
 
@@ -230,61 +230,57 @@ CREATE TABLE order\_items (
 
 &nbsp;   PRIMARY KEY (order\_id, product\_id),
 
-&nbsp;   FOREIGN KEY (order\_id)
+&nbsp;   KEY product\_id (product\_id),
+
+&nbsp;   CONSTRAINT order\_items\_ibfk\_1
+
+&nbsp;       FOREIGN KEY (order\_id)
 
 &nbsp;       REFERENCES orders(order\_id),
 
-&nbsp;   FOREIGN KEY (product\_id)
+&nbsp;   CONSTRAINT order\_items\_ibfk\_2
+
+&nbsp;       FOREIGN KEY (product\_id)
 
 &nbsp;       REFERENCES products(product\_id)
 
 );
 
-
-
-Installation
-
-
-
-Prerequisites
+\## Installation
 
 
 
-\- Python installed
+\### Prerequisites
+
+
+
+\- Python 3.15.2
 
 \- MariaDB server installed and running
 
-\- "store\_db" database and its tables created
+\- store\_db database and its tables created
 
 
 
-Install Dependencies
+\### Clone the Repository
 
 
 
-Clone the repository:
+git clone https://github.com/alirezabdev/sales\_data\_pipeline.git
 
+cd sales\_data\_pipeline
 
-
-git clone YOUR\_REPOSITORY\_URL
-
-cd sales-data-pipeline
-
-
-
-Install the required Python package:
+\### Install Dependencies
 
 
 
 python -m pip install -r requirements.txt
 
-
-
-Configuration
+\## Configuration
 
 
 
-The database connection settings are currently defined in "database.py".
+The database connection settings are currently defined in database.py.
 
 
 
@@ -292,11 +288,11 @@ The default local configuration uses:
 
 
 
-\- Host: "localhost"
+\- Host: localhost
 
-\- User: "root"
+\- User: root
 
-\- Database: "store\_db"
+\- Database: store\_db
 
 
 
@@ -308,7 +304,7 @@ For local educational use only. Do not publish real database passwords or creden
 
 
 
-Usage
+\## Usage
 
 
 
@@ -322,21 +318,17 @@ Run the pipeline:
 
 python main.py
 
-
-
 The default input file is:
 
 
 
 sales\_stress\_test\_fixed.csv
 
-
-
-You can use "sales.csv" for smaller test runs by changing the input filename in "main.py".
+You can use sales.csv for smaller test runs by changing the input filename in main.py.
 
 
 
-Generated Reports
+\## Generated Reports
 
 
 
@@ -344,19 +336,21 @@ The pipeline generates four CSV reports:
 
 
 
-File| Description
+| File | Description |
 
-"total\_report.csv"| Overall sales metrics
+|---|---|
 
-"product\_report.csv"| Product sales analysis
+| total\_report.csv | Overall sales metrics |
 
-"customer\_report.csv"| Customer sales analysis
+| product\_report.csv | Product sales analysis |
 
-"daily\_report.csv"| Daily sales analysis
+| customer\_report.csv | Customer sales analysis |
+
+| daily\_report.csv | Daily sales analysis |
 
 
 
-Sample Datasets
+\## Sample Datasets
 
 
 
@@ -364,9 +358,9 @@ Two synthetic datasets are included:
 
 
 
-\- "sales.csv": A smaller dataset for basic testing.
+\- sales.csv: A smaller dataset for basic testing.
 
-\- "sales\_stress\_test\_fixed.csv": A larger dataset containing valid records, duplicate records, and invalid values for testing data-cleaning logic.
+\- sales\_stress\_test\_fixed.csv: A larger dataset containing valid records, duplicate records, and invalid values for testing data-cleaning logic.
 
 
 
@@ -374,7 +368,7 @@ All included datasets are intended for educational and testing purposes.
 
 
 
-Project Goals
+\## Project Goals
 
 
 
