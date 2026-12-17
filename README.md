@@ -174,11 +174,11 @@ Then create the tables:
 
 CREATE TABLE customers (
 
-&nbsp;   customer\_id BIGINT NOT NULL,
+    customer\_id BIGINT NOT NULL,
 
-&nbsp;   customer\_name VARCHAR(100),
+    customer\_name VARCHAR(100),
 
-&nbsp;   PRIMARY KEY (customer\_id)
+    PRIMARY KEY (customer\_id)
 
 );
 
@@ -186,11 +186,11 @@ CREATE TABLE customers (
 
 CREATE TABLE products (
 
-&nbsp;   product\_id BIGINT NOT NULL,
+    product\_id BIGINT NOT NULL,
 
-&nbsp;   product\_name VARCHAR(100),
+    product\_name VARCHAR(100),
 
-&nbsp;   PRIMARY KEY (product\_id)
+    PRIMARY KEY (product\_id)
 
 );
 
@@ -198,21 +198,21 @@ CREATE TABLE products (
 
 CREATE TABLE orders (
 
-&nbsp;   order\_id BIGINT NOT NULL,
+    order\_id BIGINT NOT NULL,
 
-&nbsp;   customer\_id BIGINT NOT NULL,
+    customer\_id BIGINT NOT NULL,
 
-&nbsp;   order\_date DATE NOT NULL,
+    order\_date DATE NOT NULL,
 
-&nbsp;   PRIMARY KEY (order\_id),
+    PRIMARY KEY (order\_id),
 
-&nbsp;   KEY customer\_id (customer\_id),
+    KEY customer\_id (customer\_id),
 
-&nbsp;   CONSTRAINT orders\_ibfk\_1
+    CONSTRAINT orders\_ibfk\_1
 
-&nbsp;       FOREIGN KEY (customer\_id)
+        FOREIGN KEY (customer\_id)
 
-&nbsp;       REFERENCES customers(customer\_id)
+        REFERENCES customers(customer\_id)
 
 );
 
@@ -220,29 +220,29 @@ CREATE TABLE orders (
 
 CREATE TABLE order\_items (
 
-&nbsp;   order\_id BIGINT NOT NULL,
+    order\_id BIGINT NOT NULL,
 
-&nbsp;   product\_id BIGINT NOT NULL,
+    product\_id BIGINT NOT NULL,
 
-&nbsp;   quantity INT NOT NULL,
+    quantity INT NOT NULL,
 
-&nbsp;   unit\_price DECIMAL(12,2) NOT NULL,
+    unit\_price DECIMAL(12,2) NOT NULL,
 
-&nbsp;   PRIMARY KEY (order\_id, product\_id),
+    PRIMARY KEY (order\_id, product\_id),
 
-&nbsp;   KEY product\_id (product\_id),
+    KEY product\_id (product\_id),
 
-&nbsp;   CONSTRAINT order\_items\_ibfk\_1
+    CONSTRAINT order\_items\_ibfk\_1
 
-&nbsp;       FOREIGN KEY (order\_id)
+        FOREIGN KEY (order\_id)
 
-&nbsp;       REFERENCES orders(order\_id),
+        REFERENCES orders(order\_id),
 
-&nbsp;   CONSTRAINT order\_items\_ibfk\_2
+    CONSTRAINT order\_items\_ibfk\_2
 
-&nbsp;       FOREIGN KEY (product\_id)
+        FOREIGN KEY (product\_id)
 
-&nbsp;       REFERENCES products(product\_id)
+        REFERENCES products(product\_id)
 
 );
 
